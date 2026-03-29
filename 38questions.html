@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript & React Interview Preparation</title>
+  <style>
+    body { font-family: Arial; line-height: 1.6; padding: 20px; }
+    h1, h2 { color: #4CAF50; }
+    pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+    table, th, td { border: 1px solid #ccc; padding: 8px; }
+  </style>
+</head>
+<body>
+
+<h1>JavaScript & React Interview Preparation</h1>
+
+<h2>1. Execution Context</h2>
+<p><b>Definition:</b> Execution Context is the environment where JavaScript code is evaluated and executed.</p>
+<p><b>Explanation:</b> It has two phases:</p>
+<ul>
+  <li><b>Memory Phase:</b> Variables initialized as undefined, functions stored</li>
+  <li><b>Execution Phase:</b> Code runs line by line</li>
+</ul>
+<pre>
+console.log(a); // undefined
+var a = 10;
+</pre>
+
+<h2>2. Hoisting</h2>
+<p><b>Definition:</b> Hoisting is JavaScript's default behavior of moving declarations to the top.</p>
+<p><b>Explanation:</b> Only declarations are hoisted, not initializations.</p>
+<pre>
+console.log(a); // undefined
+var a = 5;
+</pre>
+
+<h2>3. var vs let vs const</h2>
+<table>
+<tr><th>Feature</th><th>var</th><th>let</th><th>const</th></tr>
+<tr><td>Scope</td><td>Function</td><td>Block</td><td>Block</td></tr>
+<tr><td>Reassign</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Redeclare</td><td>Yes</td><td>No</td><td>No</td></tr>
+</table>
+
+<h2>4. Closure</h2>
+<p><b>Definition:</b> A closure is a function that remembers its outer variables even after the outer function has executed.</p>
+<pre>
+function outer() {
+  let count = 0;
+  return function() {
+    count++;
+    console.log(count);
+  }
+}
+const fn = outer();
+fn(); // 1
+</pre>
+
+<h2>5. Scope Chain</h2>
+<p><b>Definition:</b> The scope chain is a mechanism to find variables in nested scopes.</p>
+
+<h2>6. this Keyword</h2>
+<p><b>Definition:</b> 'this' refers to the object that is executing the current function.</p>
+
+<h2>7. call, apply, bind</h2>
+<p><b>Definition:</b> Methods to control 'this'.</p>
+<pre>
+function greet(city) {
+  console.log(this.name, city);
+}
+const obj = { name: "John" };
+greet.call(obj, "Delhi");
+</pre>
+
+<h2>8. Prototype</h2>
+<p><b>Definition:</b> Prototype is an object from which other objects inherit properties.</p>
+
+<h2>9. Event Delegation</h2>
+<p><b>Definition:</b> Handling events at parent level instead of child.</p>
+
+<h2>10. Currying</h2>
+<pre>
+const sum = a => b => c => a + b + c;
+</pre>
+
+<h2>11. IIFE</h2>
+<pre>
+(function(){
+  console.log("Run immediately");
+})();
+</pre>
+
+<h2>12. Strict Mode</h2>
+<pre>
+"use strict";
+</pre>
+
+<h2>13. NaN</h2>
+<p>Represents invalid number</p>
+
+<h2>14. null vs undefined</h2>
+<table>
+<tr><th>null</th><th>undefined</th></tr>
+<tr><td>intentional empty</td><td>not assigned</td></tr>
+</table>
+
+<h2>15. Type Coercion</h2>
+<pre>
+"5" + 1 // "51"
+</pre>
+
+<h2>16. == vs ===</h2>
+<p>== compares value, === compares value + type</p>
+
+<h2>17. Promises</h2>
+<p><b>Definition:</b> Represents future value</p>
+<pre>
+new Promise((resolve, reject) => {
+  resolve("done");
+});
+</pre>
+
+<h2>18. Async/Await</h2>
+<pre>
+async function getData() {
+  const res = await fetch(url);
+}
+</pre>
+
+<h2>19. Event Loop</h2>
+<p><b>Definition:</b> Handles async execution using call stack and queue.</p>
+
+<h2>20. Debounce vs Throttle</h2>
+<table>
+<tr><th>Debounce</th><th>Throttle</th></tr>
+<tr><td>Wait after stop</td><td>Runs at interval</td></tr>
+</table>
+
+<h2>21. Deep vs Shallow Copy</h2>
+<pre>
+// shallow
+Object.assign({}, obj);
+
+// deep
+JSON.parse(JSON.stringify(obj));
+</pre>
+
+<h2>22. Modules (ESM)</h2>
+<pre>
+export default function(){}
+import fn from './file.js';
+</pre>
+
+<h2>23. React</h2>
+<p><b>Definition:</b> A JavaScript library for building UI using components.</p>
+
+<h2>24. Virtual DOM</h2>
+<p><b>Definition:</b> Lightweight copy of real DOM for performance.</p>
+
+<h2>25. Props</h2>
+<p>Data passed to component</p>
+
+<h2>26. State</h2>
+<p>Component internal data</p>
+
+<h2>27. useState</h2>
+<pre>
+const [count, setCount] = useState(0);
+</pre>
+
+<h2>28. useEffect</h2>
+<pre>
+useEffect(() => {
+  console.log("mounted");
+}, []);
+</pre>
+
+<h2>29. useMemo & useCallback</h2>
+<p>Used for optimization</p>
+
+<h2>30. Context API</h2>
+<p>Global state management</p>
+
+<h2>31. SSR vs CSR</h2>
+<table>
+<tr><th>CSR</th><th>SSR</th></tr>
+<tr><td>Client render</td><td>Server render</td></tr>
+</table>
+
+<h2>32. Next.js</h2>
+<p>React framework for SSR</p>
+
+<h2>33. Redux</h2>
+<p>State management library</p>
+
+<h2>34. Browser Rendering</h2>
+<ul>
+  <li>HTML → DOM</li>
+  <li>CSS → CSSOM</li>
+  <li>Render Tree → Paint</li>
+</ul>
+
+<h2>35. Web Workers</h2>
+<p>Run JS in background thread</p>
+
+<h2>36. Service Worker</h2>
+<p>Offline caching</p>
+
+<h2>37. PWA</h2>
+<p>App-like web apps</p>
+
+<h2>38. Optimization Tips</h2>
+<ul>
+  <li>Lazy loading</li>
+  <li>Code splitting</li>
+  <li>Memoization</li>
+  <li>Caching</li>
+</ul>
+</body>
+</html>
