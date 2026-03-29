@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Complete JavaScript & React Interview Guide</title>
+<style>
+body { font-family: Arial; line-height: 1.7; padding: 20px; }
+h1, h2 { color: #4CAF50; }
+pre { background: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x:auto;}
+table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+table, th, td { border: 1px solid #ccc; padding: 8px; }
+.section { margin-bottom: 40px; }
+</style>
+</head>
+<body>
+
+<h1>🚀 JavaScript + React Complete Interview Preparation</h1>
+
+<!-- ================= JS CORE ================= -->
+<div class="section">
+<h2>🔹 JavaScript Core</h2>
+
+<h3>1. Execution Context</h3>
+<p><b>Definition:</b> Execution Context is the environment in which JavaScript code runs.</p>
+<p><b>Deep Explanation:</b> Every JS program runs inside execution contexts. It includes memory (variables/functions) and code execution.</p>
+<p><b>Phases:</b></p>
+<ul>
+<li>Memory Creation → variables = undefined</li>
+<li>Execution → code runs line by line</li>
+</ul>
+<pre>
+console.log(a); // undefined
+var a = 10;
+</pre>
+
+<h3>2. Hoisting</h3>
+<p><b>Definition:</b> Moving declarations to top before execution.</p>
+<p><b>Important:</b> Only declarations are hoisted, not values.</p>
+
+<h3>3. var vs let vs const</h3>
+<table>
+<tr><th>Feature</th><th>var</th><th>let</th><th>const</th></tr>
+<tr><td>Scope</td><td>Function</td><td>Block</td><td>Block</td></tr>
+<tr><td>TDZ</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Reassign</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+</table>
+
+<h3>4. Closure</h3>
+<p><b>Definition:</b> A function remembers its lexical scope even after execution.</p>
+<p><b>Use Case:</b> Data privacy, counters</p>
+<pre>
+function outer(){
+ let count=0;
+ return function(){
+   count++;
+   return count;
+ }
+}
+</pre>
+
+<h3>5. Scope Chain</h3>
+<p>JS searches variable from local → parent → global.</p>
+
+<h3>6. this keyword</h3>
+<p>Depends on how function is called.</p>
+
+<h3>7. call, apply, bind</h3>
+<pre>
+fn.call(obj, arg1)
+fn.apply(obj, [arg])
+fn.bind(obj)
+</pre>
+
+<h3>8. Prototype</h3>
+<p>Objects inherit properties via prototype.</p>
+
+<h3>9. Prototype Chain</h3>
+<p>Object → parent → parent → null</p>
+
+<h3>10. Event Delegation</h3>
+<p>Attach event on parent instead of children → better performance</p>
+
+<h3>11. Currying</h3>
+<pre>
+const add = a => b => c => a+b+c;
+</pre>
+
+<h3>12. IIFE</h3>
+<pre>
+(function(){})();
+</pre>
+
+<h3>13. Strict Mode</h3>
+<p>Prevents silent errors</p>
+
+<h3>14. NaN</h3>
+<p>Invalid number (typeof NaN = number)</p>
+
+<h3>15. null vs undefined</h3>
+<p>null = intentional empty, undefined = not assigned</p>
+
+<h3>16. Type Coercion</h3>
+<pre>
+"5"+1 = "51"
+</pre>
+
+<h3>17. == vs ===</h3>
+<p>== loose, === strict</p>
+
+<h3>18. Primitive Types</h3>
+<p>string, number, boolean, null, undefined, symbol, bigint</p>
+
+<h3>19. Object.freeze()</h3>
+<p>Cannot modify object</p>
+
+<h3>20. Object.seal()</h3>
+<p>Can modify but not add/remove</p>
+
+</div>
+
+<!-- ================= ASYNC ================= -->
+<div class="section">
+<h2>⚡ Async JavaScript</h2>
+
+<h3>21. Event Loop</h3>
+<p><b>Definition:</b> Mechanism that handles async execution.</p>
+<p><b>Flow:</b> Call Stack → Web APIs → Queue → Event Loop</p>
+
+<h3>22. Microtask vs Macrotask</h3>
+<table>
+<tr><th>Microtask</th><th>Macrotask</th></tr>
+<tr><td>Promise.then</td><td>setTimeout</td></tr>
+</table>
+
+<h3>23. Promises</h3>
+<p>Represents future value</p>
+
+<h3>24. Promise Chaining</h3>
+<pre>
+fetch().then().then()
+</pre>
+
+<h3>25. Promise.all vs race</h3>
+<p>all → wait all, race → first result</p>
+
+<h3>26. async/await</h3>
+<p>Syntactic sugar over promises</p>
+
+<h3>27. Garbage Collection</h3>
+<p>Mark & Sweep algorithm removes unused memory</p>
+
+<h3>28. Debounce vs Throttle</h3>
+<p>Debounce → delay, Throttle → limit frequency</p>
+
+<h3>29. Deep vs Shallow Copy</h3>
+<pre>
+JSON.parse(JSON.stringify(obj))
+</pre>
+
+</div>
+
+<!-- ================= ADVANCED JS ================= -->
+<div class="section">
+<h2>⚙️ Advanced JavaScript</h2>
+
+<h3>30. Module System (ESM)</h3>
+<pre>
+export / import
+</pre>
+
+<h3>31. Tree Shaking</h3>
+<p>Remove unused code</p>
+
+<h3>32. Design Patterns</h3>
+<p>Singleton, Factory, Observer</p>
+
+<h3>33. Functional Programming</h3>
+<p>Pure functions, immutability</p>
+
+<h3>34. Generators</h3>
+<pre>
+function* gen(){ yield 1 }
+</pre>
+
+<h3>35. Iterator Protocol</h3>
+<p>Object with next() method</p>
+
+<h3>36. Symbol</h3>
+<p>Unique identifier</p>
+
+<h3>37. WeakMap & WeakSet</h3>
+<p>Garbage collected keys</p>
+
+<h3>38. Proxy</h3>
+<p>Intercept object operations</p>
+
+<h3>39. Reflect API</h3>
+<p>Works with Proxy</p>
+
+<h3>40. Optional Chaining</h3>
+<pre>
+obj?.a?.b
+</pre>
+
+</div>
+
+<!-- ================= REACT ================= -->
+<div class="section">
+<h2>⚛️ React Basics</h2>
+
+<h3>41. React</h3>
+<p>UI library using components</p>
+
+<h3>42. Virtual DOM</h3>
+<p>Optimized DOM copy</p>
+
+<h3>43. Reconciliation</h3>
+<p>Diff algorithm</p>
+
+<h3>44. Components</h3>
+<p>Reusable UI blocks</p>
+
+<h3>45. Functional vs Class</h3>
+<p>Functional uses hooks</p>
+
+<h3>46. Props</h3>
+<p>Input data</p>
+
+<h3>47. State</h3>
+<p>Internal data</p>
+
+<h3>48. Hooks</h3>
+<p>Functions to manage state</p>
+
+<h3>49. useState</h3>
+<pre>
+const [x,setX]=useState()
+</pre>
+
+<h3>50. useEffect</h3>
+<p>Side effects</p>
+
+<h3>51. useRef</h3>
+<p>Access DOM</p>
+
+<h3>52. useMemo</h3>
+<p>Memoize value</p>
+
+<h3>53. useCallback</h3>
+<p>Memoize function</p>
+
+<h3>54. React.memo</h3>
+<p>Prevent re-render</p>
+
+<h3>55. Context API</h3>
+<p>Global state</p>
+
+<h3>56. Prop Drilling</h3>
+<p>Passing props deeply</p>
+
+<h3>57. Controlled Components</h3>
+<p>Form via state</p>
+
+<h3>58. React Router</h3>
+<p>Navigation</p>
+
+<h3>59. Lazy Loading</h3>
+<p>Load components on demand</p>
+
+<h3>60. Suspense</h3>
+<p>Fallback UI</p>
+
+</div>
+
+<!-- ================= ADVANCED REACT ================= -->
+<div class="section">
+<h2>🚀 Advanced React</h2>
+
+<h3>61. Re-render Causes</h3>
+<p>State, props, parent</p>
+
+<h3>62. Optimization</h3>
+<p>Memo, caching</p>
+
+<h3>63. React Fiber</h3>
+<p>New rendering engine</p>
+
+<h3>64. Hydration</h3>
+<p>Attach JS to SSR HTML</p>
+
+<h3>65. SSR</h3>
+<p>Render on server</p>
+
+<h3>66. CSR vs SSR</h3>
+<table>
+<tr><th>CSR</th><th>SSR</th></tr>
+<tr><td>Client render</td><td>Server render</td></tr>
+</table>
+
+<h3>67. Next.js</h3>
+<p>React SSR framework</p>
+
+<h3>68. Code Splitting</h3>
+<p>Split bundle</p>
+
+<h3>69. Dynamic Import</h3>
+<pre>
+import()
+</pre>
+
+<h3>70. Error Boundary</h3>
+<p>Catch errors</p>
+
+<h3>71. Concurrent Rendering</h3>
+<p>Interruptible rendering</p>
+
+<h3>72. useTransition</h3>
+<p>Non-blocking updates</p>
+
+<h3>73. React Query</h3>
+<p>Server state management</p>
+
+<h3>74. Redux</h3>
+<p>State management</p>
+
+<h3>75. Redux Middleware</h3>
+<p>Handle async</p>
+
+<h3>76. Redux Toolkit</h3>
+<p>Simplified Redux</p>
+
+<h3>77. Testing Library</h3>
+<p>Test UI</p>
+
+<h3>78. Jest</h3>
+<p>Testing framework</p>
+
+<h3>79. Lifecycle</h3>
+<p>Mount → Update → Unmount</p>
+
+<h3>80. Strict Mode</h3>
+<p>Highlight issues</p>
+
+</div>
+
+<!-- ================= SYSTEM DESIGN ================= -->
+<div class="section">
+<h2>🌐 Frontend System Design</h2>
+
+<h3>81. Browser Rendering</h3>
+<p>DOM → CSSOM → Render Tree → Paint</p>
+
+<h3>82. DOM vs Virtual DOM</h3>
+<p>Virtual is faster</p>
+
+<h3>83. CDN</h3>
+<p>Fast delivery</p>
+
+<h3>84. Micro Frontend</h3>
+<p>Split large apps</p>
+
+<h3>85. Code Splitting Strategy</h3>
+<p>Split by route/component</p>
+
+<h3>86. Scalable Architecture</h3>
+<p>Modular + reusable</p>
+
+<h3>87. API Gateway</h3>
+<p>Single entry point</p>
+
+<h3>88. State Management Architecture</h3>
+<p>Redux / Context</p>
+
+<h3>89. Lazy Loading Strategy</h3>
+<p>Load when needed</p>
+
+<h3>90. Optimize Large App</h3>
+<p>Memo, caching</p>
+
+<h3>91. YouTube Design</h3>
+<p>Search + streaming + caching</p>
+
+<h3>92. Netflix Design</h3>
+<p>CDN + recommendation</p>
+
+<h3>93. Large List Rendering</h3>
+<p>Virtualization</p>
+
+<h3>94. React Virtualization</h3>
+<p>Render visible items only</p>
+
+<h3>95. Image Optimization</h3>
+<p>Lazy + compression</p>
+
+<h3>96. Caching Strategy</h3>
+<p>Browser + CDN</p>
+
+<h3>97. Web Workers</h3>
+<p>Background threads</p>
+
+<h3>98. Service Worker</h3>
+<p>Offline support</p>
+
+<h3>99. PWA</h3>
+<p>App-like web</p>
+
+<h3>100. Deployment</h3>
+<p>CI/CD + CDN</p>
+
+</div>
+
+<h2>🎯 Final Interview Tip</h2>
+<ul>
+<li>Master Event Loop + Closures</li>
+<li>Explain with examples</li>
+<li>Focus on React performance</li>
+</ul>
+
+</body>
+</html>
